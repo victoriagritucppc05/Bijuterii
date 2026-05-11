@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Blush Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #fff5f7, #fde7ef);
+      color: #4d3640;
+      overflow-x: hidden;
+    }
+
+    header {
+      height: 100vh;
+      background: linear-gradient(rgba(255, 240, 245, 0.7), rgba(255, 240, 245, 0.7)),
+        url('https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?q=80&w=1400&auto=format&fit=crop') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero {
+      background: rgba(255,255,255,0.65);
+      padding: 40px;
+      border-radius: 30px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      animation: fadeIn 2s ease;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 4rem;
+      color: #c89b3c;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+
+    .hero button {
+      background: linear-gradient(45deg, #f8c8dc, #d4af37);
+      border: none;
+      padding: 15px 35px;
+      border-radius: 40px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.4s;
+      box-shadow: 0 6px 20px rgba(212,175,55,0.3);
+    }
+
+    .hero button:hover {
+      transform: scale(1.08);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+      padding: 15px;
+      z-index: 999;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #b8860b;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff7aa2;
+    }
+
+    section {
+      padding: 80px 10%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: #c89b3c;
+      font-family: 'Cinzel', serif;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: 0.4s;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-info h3 {
+      color: #c89b3c;
+      margin-bottom: 10px;
+    }
+
+    .product-info p {
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      color: #ff7aa2;
+      font-weight: bold;
+    }
+
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .review-card {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .faq-item {
+      background: white;
+      margin-bottom: 15px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    }
+
+    .faq-question {
+      padding: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #ffe6ee;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 20px;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .blog-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .blog-card div {
+      padding: 20px;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 15px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 15px;
+      border: 2px solid #f8c8dc;
+      border-radius: 15px;
+      outline: none;
+    }
+
+    .contact-form button {
+      background: linear-gradient(45deg, #f8c8dc, #d4af37);
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      transform: scale(1.03);
+    }
+
+    footer {
+      background: #d4af37;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 50px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .socials a {
+      text-decoration: none;
+      color: white;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      color: #ffe6ee;
+    }
+
+    .security {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .security-card {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      width: 250px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .popup {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(45deg, #f8c8dc, #d4af37);
+      color: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      display: none;
+      z-index: 1000;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      section {
+        padding: 60px 6%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hero">
+    <h1>Golden Blush Jewelry</h1>
+    <p>Bijuterii elegante create pentru femeile care iubesc rafinamentul și strălucirea.</p>
+    <button onclick="document.getElementById('produse').scrollIntoView()">Descoperă colecția</button>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#despre">Despre</a></li>
+    <li><a href="#produse">Produse</a></li>
+    <li><a href="#review">Recenzii</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#politici">Politici</a></li>
+  </ul>
+</nav>
+
+<section id="despre">
+  <div class="section-title">
+    <h2>Despre Magazin</h2>
+  </div>
+  <p style="text-align:center; max-width:900px; margin:auto; line-height:1.8;">
+    Golden Blush Jewelry este un magazin online dedicat bijuteriilor premium, realizate cu atenție la detalii și materiale de calitate. Fiecare produs este creat pentru a evidenția eleganța și feminitatea prin design modern și finisaje aurii spectaculoase.
+  </p>
+</section>
+
+<section id="produse">
+  <div class="section-title">
+    <h2>Colecția Noastră</h2>
+  </div>
+
+  <div class="products">
+
+    <div class="product-card">
+      <img id="main1" src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?q=80&w=900&auto=format&fit=crop" alt="cercei">
+      <div class="product-info">
+        <h3>Cercei Pink Diamond</h3>
+        <p>Cercei rafinați cu un design minimalist luxos</p>
+        <p><strong>Specificații:</strong> Oțel inoxidabil, placaj aur 18K, calitate premium.</p>
+        <div class="price">349 RON</div>
+
+
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img id="main2" src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?q=80&w=900&auto=format&fit=crop" alt="Colier">
+      <div class="product-info">
+        <h3>Colier Golden Charm</h3>
+        <p>Colier elegant cu un design modern. Perfect pentru evenimente speciale.</p>
+        <p><strong>Specificații:</strong> Aur alb, finisaj premium, rezistentă la apă.</p>
+        <div class="price">279 RON</div>
+
+
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img id="main3" src="\Users\crest\Downloads\inf\website_Vika\bratara" alt="Bratara">
+      <div class="product-info">
+        <h3>Brățară Golden Charm</h3>
+        <p>Brățară fină cu pandantive aurii și detalii romantice.</p>
+        <p><strong>Specificații:</strong> Cristale zirconiu, sistem anti-alergic.</p>
+        <div class="price">199 RON</div>
+
+
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img id="main4" src="https://images.unsplash.com/photos/a-diamond-ring-sits-in-a-pink-velvet-box-kqTQZ3DjwcQ" alt="Inel">
+      <div class="product-info">
+        <h3>Inel Queen Spark</h3>
+        <p>Inel statement cu design sofisticat și piatră centrală roz-auriu strălucitoare.</p>
+        <p><strong>Specificații:</strong> Placat aur, piatră zirconiu premium.</p>
+        <div class="price">399 RON</div>
+
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="review">
+  <div class="section-title">
+    <h2>Recenzii și Testimoniale</h2>
+  </div>
+
+  <div class="reviews">
+    <div class="review-card">
+      ⭐⭐⭐⭐⭐
+      <p>"Produsele sunt superbe și ambalate impecabil. Recomand cu drag!"</p>
+      <strong>- Andreea M.</strong>
+    </div>
+
+    <div class="review-card">
+      ⭐⭐⭐⭐⭐
+      <p>"Calitate premium și livrare rapidă. Bijuteriile arată exact ca în poze."</p>
+      <strong>- Bianca T.</strong>
+    </div>
+
+    <div class="review-card">
+      ⭐⭐⭐⭐⭐
+      <p>"Un magazin elegant și foarte ușor de utilizat. Voi reveni cu siguranță!"</p>
+      <strong>- Cristina D.</strong>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>Securitate și Încredere</h2>
+  </div>
+
+  <div class="security">
+    <div class="security-card">
+      🔒
+      <h3>Plată Securizată</h3>
+      <p>Toate plățile sunt protejate prin criptare SSL.</p>
+    </div>
+
+    <div class="security-card">
+      🚚
+      <h3>Livrare Rapidă</h3>
+      <p>Livrare în 24-48h oriunde în România.</p>
+    </div>
+
+    <div class="security-card">
+      💎
+      <h3>Calitate Garantată</h3>
+      <p>Bijuterii premium realizate din materiale rezistente.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="section-title">
+    <h2>Întrebări Frecvente</h2>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Cum pot plasa o comandă?</div>
+    <div class="faq-answer">Selectează produsul dorit și completează formularul de contact.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Produsele sunt rezistente la apă?</div>
+    <div class="faq-answer">Da, majoritatea produselor noastre sunt rezistente la apă și oxidare.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Pot returna un produs?</div>
+    <div class="faq-answer">Da, returul este acceptat în termen de 14 zile.</div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="section-title">
+    <h2>Blog & Resurse</h2>
+  </div>
+
+  <div class="blog-grid">
+    <div class="blog-card">
+      <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=900&auto=format&fit=crop">
+      <div>
+        <h3>Cum alegi bijuteria perfectă?</h3>
+        <p>Descoperă cele mai elegante combinații pentru ținutele tale.</p>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=900&auto=format&fit=crop">
+      <div>
+        <h3>Tendințe în bijuterii 2025</h3>
+        <p>Află ce modele și culori sunt în trend anul acesta.</p>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=900&auto=format&fit=crop">
+      <div>
+        <h3>Îngrijirea bijuteriilor</h3>
+        <p>Sfaturi utile pentru păstrarea strălucirii produselor tale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-title">
+    <h2>Contact</h2>
+  </div>
+
+  <form class="contact-form" onsubmit="showMessage(event)">
+    <input type="text" placeholder="Numele tău" required>
+    <input type="email" placeholder="Email" required>
+    <textarea rows="5" placeholder="Mesajul tău"></textarea>
+    <button type="submit">Trimite mesajul</button>
+  </form>
+
+  <p style="text-align:center; margin-top:25px;">
+    📍 București, România<br>
+    📞 0712 345 678<br>
+    ✉️ contact@goldenblush.ro
+  </p>
+</section>
+
+<section id="politici">
+  <div class="section-title">
+    <h2>Politici și Reguli</h2>
+  </div>
+
+  <p style="line-height:1.9; max-width:900px; margin:auto; text-align:center;">
+    Respectăm confidențialitatea datelor clienților și folosim conexiuni securizate SSL pentru protejarea informațiilor personale. Produsele pot fi returnate în termen de 14 zile conform legislației în vigoare. Toate imaginile și textele de pe site sunt protejate prin drepturi de autor.
+  </p>
+</section>
+
+<footer>
+  <h3>Golden Blush Jewelry</h3>
+  <p>Eleganță în fiecare detaliu ✨</p>
+
+  <div class="socials">
+    <a href="#">Instagram</a>
+    <a href="#">Facebook</a>
+    <a href="#">TikTok</a>
+  </div>
+</footer>
+
+<div class="popup" id="popup">
+  ✨ Mulțumim pentru mesaj! Te vom contacta curând.
+</div>
+
+<script>
+
+  const questions = document.querySelectorAll('.faq-question');
+
+  questions.forEach(question => {
+    question.addEventListener('click', () => {
+      const answer = question.nextElementSibling;
+
+      if(answer.style.display === 'block') {
+        answer.style.display = 'none';
+      } else {
+        answer.style.display = 'block';
+      }
+    });
+  });
+
+  function showMessage(event) {
+    event.preventDefault();
+    const popup = document.getElementById('popup');
+    popup.style.display = 'block';
+
+    setTimeout(() => {
+      popup.style.display = 'none';
+    }, 3000);
+  }
+
+  window.addEventListener('scroll', () => {
+    const cards = document.querySelectorAll('.product-card');
+
+    cards.forEach(card => {
+      const cardTop = card.getBoundingClientRect().top;
+
+      if(cardTop < window.innerHeight - 100) {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }
+    });
+  });
+
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(50px)';
+    card.style.transition = 'all 0.8s ease';
+  });
+</script>
+
+</body>
+</html>
